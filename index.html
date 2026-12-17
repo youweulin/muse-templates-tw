@@ -48,6 +48,10 @@
   .a-list b{white-space:nowrap}
   .case .bad{color:var(--muted)}
   .case .punch{font-weight:900;color:var(--accent);font-size:17.5px}
+  .blank-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0 0}
+  .blank-box h2{font-size:19px;margin:0 0 10px}
+  .blank-lines{white-space:pre-wrap;background:#faf7f3;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:17px;line-height:1.9;margin:0;user-select:text}
+  .blank-box .copy-btn{margin-top:14px}
   .formula-note{color:var(--muted);font-size:15px;margin:12px 0 0}
 
   /* ---------- sections ---------- */
@@ -177,7 +181,15 @@
       <p class="bad">不要只說「幫我查去大阪的機票」，那樣日期、人數、預算全靠它猜。</p>
       <p class="punch">講得越像交代員工，成品越不用重做。</p>
     </div>
-    <p class="formula-note">每條模板都照這四件事寫好，方括號 [ ] 留空：複製貼給你的 Muse，沒填的它會一題一題問你。</p>
+    <div class="blank-box">
+      <h2>空白填空表，複製就能用</h2>
+      <p class="blank-lines">1. 要做什麼？[ ]
+2. 用什麼做？[ ]
+3. 交回來什麼？[ ]
+4. 什麼不能做？[ ]</p>
+      <button class="copy-btn" id="blankCopyBtn" type="button">複製空白填空表</button>
+    </div>
+    <p class="formula-note">模板都寫好了，你只要填方括號 [ ]。沒填也沒關係，複製貼給你的 Muse，它會一題一題問你。</p>
   </header>
 
   <section aria-labelledby="start-h">
@@ -557,6 +569,10 @@ function bindCopyButtons(root){
   });
 }
 bindCopyButtons(document.getElementById("start3"));
+
+document.getElementById("blankCopyBtn").addEventListener("click", function(){
+  copyText("1. 要做什麼？[ ]\n2. 用什麼做？[ ]\n3. 交回來什麼？[ ]\n4. 什麼不能做？[ ]", this);
+});
 
 document.getElementById("installBtn").addEventListener("click", function(){
   var cmd = "目標：把「Muse 模板庫」完整安裝成我的一個空間。\n"
