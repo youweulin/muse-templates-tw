@@ -34,17 +34,19 @@
   .concept{font-size:clamp(18px,3.4vw,22px);line-height:1.7;margin:0 0 20px;max-width:44em}
   .concept strong{color:var(--accent)}
   .plain-intro{font-size:18px;font-weight:800;margin:0 0 12px}
-  .plain-list{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .plain-list li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.55}
-  .plain-list .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1.5px solid var(--accent);color:var(--accent);border-radius:50%;font-weight:900;font-size:14px;margin-right:8px;vertical-align:-6px}
-  .plain-list b{font-size:17px}
-  .plain-list small{display:block;color:var(--muted);font-size:15px;margin-top:4px;padding-left:34px}
+  .q-list{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .q-list li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:19px;font-weight:800;line-height:1.45}
+  .q-list .no,.a-list .no{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:26px;height:26px;border:1.5px solid var(--accent);color:var(--accent);border-radius:50%;font-weight:900;font-size:14px;margin-right:9px;vertical-align:-6px}
   .case{background:var(--accent-soft);border:1px solid #e8d2ce;border-radius:12px;padding:18px 20px;margin:0 0 10px}
   .case p{margin:0 0 10px;font-size:16.5px;line-height:1.7}
   .case p:last-child{margin-bottom:0}
-  .case .case-label{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--accent);margin:0 0 8px}
+  .case .case-lead{font-weight:800;font-size:17.5px;margin:0 0 6px}
+  .a-list{list-style:none;margin:0 0 14px;padding:0}
+  .a-list li{display:flex;align-items:flex-start;padding:11px 0;border-bottom:1px dashed #e0c6c1;font-size:16.5px;line-height:1.65}
+  .a-list li:last-child{border-bottom:none}
+  .a-list .no{margin-top:2px;vertical-align:0}
+  .a-list b{white-space:nowrap}
   .case .bad{color:var(--muted)}
-  .case .good{font-weight:600}
   .case .punch{font-weight:900;color:var(--accent);font-size:17.5px}
   .formula-note{color:var(--muted);font-size:15px;margin:12px 0 0}
 
@@ -137,7 +139,8 @@
   .modal-close{margin-top:14px;width:100%;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:13px;font-weight:800;font-size:16px}
 
   @media (max-width:760px){
-    .plain-list{grid-template-columns:1fr}
+    .q-list{grid-template-columns:repeat(2,1fr)}
+    .q-list li{font-size:17.5px;padding:14px}
     .start3{grid-template-columns:1fr}
     .cats{grid-template-columns:repeat(2,1fr)}
     .grid{grid-template-columns:1fr}
@@ -156,18 +159,23 @@
       <span class="version-badge">v1.0｜2026-12-17</span>
     </div>
     <p class="concept">Muse 是一台專屬你的電腦，裡面住著一個會操作電腦的員工。你不用學程式，只要交辦。</p>
-    <p class="plain-intro">交辦 Muse 就像交代員工做事，講清楚四件事：</p>
-    <ol class="plain-list">
-      <li><span class="no">1</span><b>要做什麼</b><small>做完要交什麼給我</small></li>
-      <li><span class="no">2</span><b>用什麼做</b><small>可以用哪些資料、查哪些網站</small></li>
-      <li><span class="no">3</span><b>交回來長什麼樣</b><small>表格、清單、附連結</small></li>
-      <li><span class="no">4</span><b>什麼不能做</b><small>不准下單、不准寄出、不准亂猜</small></li>
+    <p class="plain-intro">交辦 Muse 就像交代員工做事，先想清楚四個問題：</p>
+    <ol class="q-list">
+      <li><span class="no">1</span>要做什麼？</li>
+      <li><span class="no">2</span>用什麼做？</li>
+      <li><span class="no">3</span>交回來什麼？</li>
+      <li><span class="no">4</span>什麼不能做？</li>
     </ol>
     <div class="case">
-      <p class="case-label">案例</p>
-      <p class="bad">不要只說「幫我查去大阪的機票」。</p>
-      <p class="good">要說：「查 3 月去大阪、2 個人、來回 1 萬 5 以內；只查航空公司官網和 Trip.com；給我一張表，日期、時間、含稅總價、連結，最便宜排前面；不要訂票，查不到就說查不到。」</p>
-      <p class="punch">講得越像交代員工，成品越不用返工。</p>
+      <p class="case-lead">然後把答案講給它聽。案例——查機票：</p>
+      <ol class="a-list">
+        <li><span class="no">1</span><span><b>要做什麼？</b>查 3 月去大阪的機票，2 個人，來回 1 萬 5 以內。</span></li>
+        <li><span class="no">2</span><span><b>用什麼做？</b>只查航空公司官網和 Trip.com。</span></li>
+        <li><span class="no">3</span><span><b>交回來什麼？</b>一張表：日期、時間、含稅總價、連結，最便宜排前面。</span></li>
+        <li><span class="no">4</span><span><b>什麼不能做？</b>不要訂票，查不到就說查不到，不要估。</span></li>
+      </ol>
+      <p class="bad">不要只說「幫我查去大阪的機票」，那樣日期、人數、預算全靠它猜。</p>
+      <p class="punch">講得越像交代員工，成品越不用重做。</p>
     </div>
     <p class="formula-note">每條模板都照這四件事寫好，方括號 [ ] 留空：複製貼給你的 Muse，沒填的它會一題一題問你。</p>
   </header>
