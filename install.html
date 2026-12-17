@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>安裝 Muse 模板庫</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#2b2320;background:#faf7f2;font-size:18px;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:36px 20px 64px}
+  .kicker{color:#8c3a34;font-weight:900;letter-spacing:.14em;font-size:14px;margin:0}
+  h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,7.5vw,44px);line-height:1.3;margin:10px 0 12px;font-weight:900}
+  .lede{font-size:19px;color:#6b5d55;margin:0 0 8px}
+  .example{border-left:4px solid #8c3a34;background:#fff;padding:14px 18px;border-radius:0 12px 12px 0;margin:22px 0;font-size:17px}
+  .card{border:1.5px solid #e6ddd2;border-radius:18px;padding:24px 20px;margin:18px 0;background:#fff}
+  .card.reco{border:2.5px solid #8c3a34}
+  .tag{display:inline-block;background:#8c3a34;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+  .tag.plain{background:#6b5d55}
+  h2{font-size:25px;margin:0 0 8px;line-height:1.4}
+  .card p{margin:0 0 10px}
+  .steps{margin:0 0 16px;padding-left:1.3em}
+  .btn{display:block;width:100%;min-height:58px;border:0;border-radius:14px;background:#8c3a34;color:#fff;font-size:20px;font-weight:900;cursor:pointer;text-align:center;text-decoration:none;line-height:58px}
+  .btn.alt{background:#2b2320}
+  #msg{margin:10px 0 0;font-size:16px}
+  #fallback[hidden]{display:none}
+  #fallback p{font-size:16px;margin:12px 0 6px}
+  textarea{width:100%;font-size:16px;line-height:1.6;padding:12px;border:1.5px solid #d8cbbd;border-radius:12px;background:#fff;font-family:inherit}
+  .foot{color:#6b5d55;font-size:15.5px;border-top:1px solid #e6ddd2;padding-top:18px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">MUSE 模板庫 v1.0</p>
+  <h1>32 條模板，兩種用法</h1>
+  <p class="lede">Muse 是一台專屬你的電腦，裡面住著一個會操作電腦的員工。這裡有 32 條交辦模板：七個部位分類、日本旅遊專區、一鍵複製。</p>
+
+  <div class="example">先講清楚一件事：<strong>檔案帶得走，AI 帶不走。</strong>模板庫的內容事先寫好，不需要即時 AI，兩種用法都完整。裝進你的 Muse 之後，你可以叫它幫你改模板、加自己的；直接用手機開，就是一個好查的模板站，複製提示詞貼給你的 Muse 就能用。</div>
+
+  <section class="card reco">
+    <span class="tag">推薦</span>
+    <h2>A　安裝到我的 Muse</h2>
+    <p>有 Muse 的人選這個。模板庫住進你的 Muse，之後改內容、跑模板都用你自己的 AI 與 token，不用另外申請 Key。</p>
+    <ol class="steps">
+      <li>按下面按鈕，複製安裝指令</li>
+      <li>貼給你的 Muse</li>
+      <li>它讀完整個模板庫，安裝成你的空間</li>
+    </ol>
+    <button class="btn" id="copy-btn" type="button">複製安裝指令</button>
+    <p id="msg" aria-live="polite"></p>
+    <div id="fallback" hidden>
+      <p>自動複製被擋住了。長按下面整段文字複製，再貼給你的 Muse：</p>
+      <textarea id="cmd-text" readonly rows="6"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag plain">不用 Muse 也能用</span>
+    <h2>B　安裝到手機（網頁版）</h2>
+    <p>沒有 Muse 的人選這個。點開就能查、能複製，不用填任何 Key。</p>
+    <ol class="steps">
+      <li>按下面按鈕打開模板庫</li>
+      <li>瀏覽器選單選「加入主畫面」</li>
+      <li>之後點桌面圖示就能用</li>
+    </ol>
+    <a class="btn alt" href="index.html">打開模板庫</a>
+  </section>
+
+  <p class="foot">作者 Kevin Lin。允許複製安裝到自己的 Muse，需標出處；各模板靈感來源已標在卡片上。安裝後是你的獨立副本，作者改版不會自動同步，要更新請回來重新安裝。版本 v1.0（2026-12-17）。</p>
+</div>
+<script>
+(function(){
+  var cmd='請打開這個網址，把它完整安裝成我 Muse 裡的空間：https://youweulin.github.io/muse-templates-tw/。保留頁面裡全部已完成的內容與資料（32 條模板卡、七個部位分類、日本旅遊專區、搜尋與篩選、每張卡的提示詞與一鍵複製、紅線、出處與實測標記），不要只做空殼。模板庫內容事先寫好，不需要即時 AI；之後我要改內容或新增模板時，用我自己的 Muse 後台與 token。裝好後告訴我：哪些內容完整搬過來了、哪些是重建的、哪些搬不過來及原因，並實際打開驗證一次。';
+  var btn=document.getElementById('copy-btn'),msg=document.getElementById('msg'),
+      fb=document.getElementById('fallback'),ta=document.getElementById('cmd-text');
+  ta.value=cmd;
+  btn.addEventListener('click',function(){
+    function fail(){fb.hidden=false;ta.focus();ta.select();msg.textContent='請長按文字框複製。';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(cmd).then(function(){
+        msg.textContent='已複製 ✓ 把指令貼給你的 Muse 就會開始安裝。';
+      },fail);
+    }else{fail();}
+  });
+})();
+</script>
+</body>
+</html>
